@@ -33,6 +33,8 @@ export type HomeIndex = {
   /** Reference-designator prefix: U = ICs, D = LEDs, J = connectors, Q = transistors, S = switches. */
   ref: string;
   blurb: string;
+  /** A handwritten note in the margin, in my own words. */
+  note?: string;
   /** Where "View more" goes. */
   more: { href: string; label: string };
   items: IndexItem[];
@@ -127,6 +129,7 @@ export const indexes: HomeIndex[] = [
     title: "Achievements",
     ref: "D",
     blurb: "What sets me apart.",
+    note: "the patent? I filed it myself",
     more: { href: "/recognition/", label: "Press and recognition" },
     items: [
       {
@@ -262,13 +265,14 @@ export const indexes: HomeIndex[] = [
     id: "leadership",
     title: "Leadership and community",
     ref: "Q",
-    blurb: "Helping my community for over 980 hours.",
+    blurb: "Helping my community for over 1,005 hours.",
+    note: "1,005+ hours and counting",
     more: { href: "/community/", label: "Leadership and community" },
     items: [
       {
         key: "tcia",
         label: "Teen Coalition in Action",
-        sub: "President. Youth mental health and prevention; ~300 hours",
+        sub: "President. Youth mental health and prevention; 324+ hours",
         meta: "President",
         caption: "Teen Coalition in Action, Palm Beach County Behavioral Health Coalition.",
         hint: "Tabling, a meeting, or an event you ran",
@@ -315,6 +319,7 @@ export const indexes: HomeIndex[] = [
     title: "Outside the lab",
     ref: "S",
     blurb: "The rest of me.",
+    note: "in the water since I was 3",
     more: { href: "/about/", label: "About" },
     items: [
       {

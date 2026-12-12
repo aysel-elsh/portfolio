@@ -1,13 +1,13 @@
 import type { Role } from "@/lib/types";
 
-export const serviceHours = 986;
+export const serviceHours = 1005;
 
 export const roles: Role[] = [
   {
     org: "Teen Coalition in Action",
     role: "President",
     period: "2026–27",
-    hours: "~300 hours",
+    hours: "324+ hours",
     summary:
       "The youth arm of the Palm Beach County Behavioral Health Coalition, working on teen mental health and prevention. Member since middle school; treasurer, then secretary, now president.",
     points: [
