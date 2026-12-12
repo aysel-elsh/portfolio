@@ -9,7 +9,7 @@ export default function Community() {
     <>
       <PageHead
         title="Leadership and community"
-        standfirst={`${serviceHours} volunteer hours, most of them with foster youth and teen mental health programs in Palm Beach County.`}
+        standfirst={`${serviceHours.toLocaleString("en-US")}+ volunteer hours, most of them with foster youth and teen mental health programs in Palm Beach County.`}
       />
 
       <ul className="mt-4">
