@@ -20,7 +20,7 @@ const GLYPHS: Record<string, Pt[][]> = {
 };
 
 const LW = 4, LH = 6, GAP = 2.4, LINE_GAP = 3.4;
-const MX = 3.2, MT = 3.6, MB = 3.4; // board margins
+const MX = 3.2, MT = 3.6, MB = 4.1; // board margins
 const LINES = ["AYSEL", "ELSHENAWY"];
 const VB_W = 9 * LW + 8 * GAP + MX * 2;
 const VB_H = LH * 2 + LINE_GAP + MT + MB;
@@ -58,6 +58,9 @@ export default function TraceName() {
         <rect className="led" x={VB_W - MX - 3.6} y={1.55} width={1.9} height={1.05} rx={0.15} />
         <text className="silk" x={VB_W - MX} y={VB_H - 1.05} textAnchor="end">REV A</text>
         <text className="silk" x={MX} y={VB_H - 1.05}>TP1–TP{letters.length}</text>
+        <text className="silk silk-ar" data-ar="" x={VB_W / 2} y={VB_H - 1.0} textAnchor="middle" direction="rtl" lang="ar" tabIndex={0} role="button" aria-label="My name in Arabic">
+          آيسل الشناوي
+        </text>
         {letters.map((l, i) => {
           const strokes = GLYPHS[l.ch];
           const ends = strokes.flatMap((s) => [s[0], s[s.length - 1]]);

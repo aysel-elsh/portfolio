@@ -183,7 +183,6 @@ export function ThermoVoltSheet({ photo }: { photo?: Pinned }) {
       rows={[
         ["Dwg", "TVM-01"],
         ["Title", "ThermoVolt Marine"],
-        ["By", "A. Elshenawy"],
       ]}
       photo={photo}
     />
@@ -250,7 +249,6 @@ export function MonitorSheet({ photo, cutout }: { photo?: Pinned; cutout?: Pinne
       rows={[
         ["Dwg", "WCM-01"],
         ["Title", "Heart monitor"],
-        ["By", "A. Elshenawy"],
       ]}
       photo={photo}
       cutout={cutout}
@@ -319,7 +317,6 @@ export function TeleopSheet() {
       rows={[
         ["Dwg", "XRT-01"],
         ["Title", "XR teleoperation"],
-        ["By", "A. Elshenawy"],
       ]}
       fit
     />
@@ -395,7 +392,6 @@ export function NeuroSheet() {
       rows={[
         ["Dwg", "NDC-01"],
         ["Title", "Aβ clearance"],
-        ["By", "A. Elshenawy"],
       ]}
       fit
     />
@@ -482,7 +478,6 @@ export function TideNetSheet({ photo }: { photo?: Pinned }) {
       rows={[
         ["Dwg", "TDN-01"],
         ["Title", "TideNet + TVM"],
-        ["By", "A. Elshenawy"],
       ]}
       photo={photo}
       fit
@@ -585,7 +580,6 @@ export function PbitSheet() {
       rows={[
         ["Dwg", "PBC-01"],
         ["Title", "p-bit chip"],
-        ["By", "A. Elshenawy"],
       ]}
       fit
     />

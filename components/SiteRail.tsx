@@ -16,6 +16,12 @@ export const nav = [
   { href: "/contact/", label: "Contact" },
 ];
 
+const THEMES: Record<string, string> = {
+  "": "home", work: "work", about: "about", recognition: "recognition",
+  community: "community", "open-source": "os", cv: "cv", contact: "contact",
+};
+export const themeFor = (pathname: string) => THEMES[pathname.split("/")[1] ?? ""] ?? "home";
+
 function isActive(pathname: string, href: string) {
   const p = pathname.endsWith("/") ? pathname : `${pathname}/`;
   return href === "/" ? p === "/" : p.startsWith(href);
@@ -83,6 +89,9 @@ export default function SiteRail() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = themeFor(pathname);
+  }, [pathname]);
 
   return (
     <>

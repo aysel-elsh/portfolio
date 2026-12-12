@@ -17,16 +17,24 @@ export default function PhotoIndex({ index, hidden }: { index: HomeIndex; hidden
   const n = index.items.length;
 
   return (
-    <section ref={ref} id={index.id} hidden={hidden} aria-labelledby={`${index.id}-h`} className="pi border-t border-hairline py-10 sm:py-12">
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <div>
-          <h2 id={`${index.id}-h`} className="font-serif text-[36px] font-[680] leading-[1.02] tracking-[-0.012em]">
+    <section ref={ref} id={index.id} hidden={hidden} aria-labelledby={`${index.id}-h`} className={`pi net-${index.ref.toLowerCase()} border-t border-hairline py-10 sm:py-12`}>
+      <div className="mb-6 flex items-start justify-between gap-x-6 gap-y-1">
+        <div className="min-w-0 flex-1">
+          <h2 id={`${index.id}-h`} className="pi-title font-serif text-[36px] font-[680] leading-[1.02] tracking-[-0.012em]">
             {index.title}
           </h2>
           <p className="mt-1 text-[15px] text-muted">{index.blurb}</p>
+          {index.note && (
+            <p className="hand-note">
+              {index.note}
+              <svg viewBox="0 0 34 22" aria-hidden="true" className="hand-arrow">
+                <path d="M2 4 C12 2 22 6 28 16 M28 16 l-7 -1 M28 16 l0 -7" />
+              </svg>
+            </p>
+          )}
         </div>
-        <div className="flex items-baseline gap-4">
-          <span className="meta">
+        <div className="flex shrink-0 items-baseline gap-4 pt-3">
+          <span className="meta hidden sm:inline">
             {index.ref}1–{index.ref}
             {n}
           </span>

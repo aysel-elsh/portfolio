@@ -29,7 +29,7 @@ export default function Colophon() {
           </ul>
         </div>
         <p className="text-muted sm:text-right">
-          Set in Sofia Sans and B612 Mono, the typeface drawn for Airbus cockpit displays.
+          Designed and built in Boca Raton, Florida.
           <br />© {new Date().getFullYear()} {profile.name}
         </p>
       </div>
