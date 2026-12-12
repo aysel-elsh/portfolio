@@ -5,6 +5,7 @@ import "@fontsource-variable/sofia-sans-condensed";
 import "@fontsource/b612-mono/400.css";
 import "@fontsource/b612-mono/700.css";
 import "@fontsource/caveat/600.css";
+import "@fontsource/noto-naskh-arabic/arabic-500.css";
 import "./globals.css";
 import SiteRail from "@/components/SiteRail";
 import Colophon from "@/components/Colophon";
@@ -18,13 +19,13 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Aysel Elshenawy",
     title: "Aysel Elshenawy",
-    description: "I build hardware for problems nobody's looking at. Electrical engineering at FAU, founder of ThermoVolt Marine.",
+    description: "I build hardware for cleaner oceans and better health. Electrical engineering at FAU, founder of ThermoVolt Marine.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
     title: "Aysel Elshenawy",
-    description: "I build hardware for problems nobody's looking at. Electrical engineering at FAU, founder of ThermoVolt Marine.",
+    description: "I build hardware for cleaner oceans and better health. Electrical engineering at FAU, founder of ThermoVolt Marine.",
   },
 };
 
@@ -36,7 +37,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="home" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var p=location.pathname.split('/')[1]||'';var m={'':'home',work:'work',about:'about',recognition:'recognition',community:'community','open-source':'os',cv:'cv',contact:'contact'};document.documentElement.dataset.theme=m[p]||'home'})()",
+          }}
+        />
+      </head>
       <body>
         <a
           href="#main"
