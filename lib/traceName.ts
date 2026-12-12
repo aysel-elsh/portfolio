@@ -63,6 +63,21 @@ export function attachTraceName(root: HTMLElement): () => void {
     });
   };
 
+  // The Arabic silkscreen: a small easter egg that lights up and says what it is.
+  const ar = root.querySelector<SVGTextElement>("[data-ar]");
+  let arTimer = 0;
+  const onAr = () => {
+    if (!ar) return;
+    ar.classList.add("ar-on");
+    out.textContent = "آيسل الشناوي: my name in Arabic.";
+    clearTimeout(arTimer);
+    arTimer = window.setTimeout(() => { ar.classList.remove("ar-on"); render(); }, 2600);
+  };
+  const onArKey = (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onAr(); } };
+  ar?.addEventListener("pointerenter", onAr);
+  ar?.addEventListener("click", onAr);
+  ar?.addEventListener("keydown", onArKey);
+
   svg.addEventListener("pointermove", onMove);
   svg.addEventListener("pointerdown", probe);
   btn.addEventListener("click", onRun);
@@ -70,6 +85,10 @@ export function attachTraceName(root: HTMLElement): () => void {
 
   return () => {
     timers.forEach(clearTimeout);
+    clearTimeout(arTimer);
+    ar?.removeEventListener("pointerenter", onAr);
+    ar?.removeEventListener("click", onAr);
+    ar?.removeEventListener("keydown", onArKey);
     svg.removeEventListener("pointermove", onMove);
     svg.removeEventListener("pointerdown", probe);
     btn.removeEventListener("click", onRun);
