@@ -57,7 +57,7 @@ export default function CV() {
 
       <Part title="Education">
         <Row when="In progress" title="Florida Atlantic University" sub="B.S. Electrical Engineering, dual enrollment">
-          118 credits completed, 26 in progress. GPA 3.85. Current: {coursework.now.join(", ")}.
+          115 credits completed, 26 in progress. GPA 3.85. Current: {coursework.now.join(", ")}.
         </Row>
         <Row when="Class of 2027" title="FAU High School" sub="Full-time dual enrollment">
           GPA 3.95 unweighted, 5.45 weighted. National Merit Commended Scholar.
@@ -98,7 +98,7 @@ export default function CV() {
         ))}
       </Part>
 
-      <Part title={`Leadership and service (${serviceHours} hours)`}>
+      <Part title={`Leadership and service (${serviceHours.toLocaleString("en-US")}+ hours)`}>
         {roles.map((r) => (
           <Row key={r.org} when={r.period} title={`${r.role}, ${r.org}`} sub={r.hours}>
             {r.summary}
