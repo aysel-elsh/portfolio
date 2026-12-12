@@ -31,7 +31,7 @@ const education = [
     when: "In progress",
     school: "Florida Atlantic University",
     degree: "B.S. Electrical Engineering, dual enrollment",
-    notes: ["118 credits completed, 26 in progress", "GPA 3.85"],
+    notes: ["115 credits completed, 26 in progress", "GPA 3.85"],
   },
   {
     when: "Class of 2027",
@@ -72,13 +72,13 @@ export default function About() {
 
       <div className="max-w-[38rem] space-y-5 py-10 text-[17px] leading-[1.7]">
         <p>
-          I'm an electrical engineering student at Florida Atlantic University, 118 credits in through dual enrollment
+          I'm an electrical engineering student at Florida Atlantic University, 115 credits in through dual enrollment
           while I finish FAU High School. My work sits where power electronics, embedded systems and the environment
           meet.
         </p>
         <p>
-          I tend to pick problems that are easy to overlook: the heat a boat engine sends into the water, or the heart
-          rhythms a short monitoring window misses. That led to{" "}
+          Two problems got me started: the heat a boat engine sends into the water, and the heart rhythms a short
+          monitoring window misses. They led to{" "}
           <TextLink href="/work/thermovolt-marine/">ThermoVolt Marine</TextLink>, a thermoelectric system I designed,
           tested and filed a patent on, and to hardware work on a wearable cardiac monitor at Aventusoft. I've also
           done research in underwater robotics and neuroscience at FAU.
