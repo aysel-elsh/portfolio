@@ -12,6 +12,7 @@ const langColor: Record<Repo["language"], string> = {
   TypeScript: "#0f4c81",
   C: "#52565e",
   Markdown: "#c27a2c",
+  SystemVerilog: "#4f7a3a",
 };
 
 function Status({ s }: { s: Repo["status"] }) {
@@ -76,9 +77,16 @@ function Featured({ r, n }: { r: Repo; n: number }) {
               </li>
             ))}
           </ul>
-          <a href={r.url} rel="noopener" className="more-link">
-            View on GitHub <TraceArrow />
-          </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {r.site && (
+              <a href={r.site} rel="noopener" className="more-link">
+                Try it live <TraceArrow />
+              </a>
+            )}
+            <a href={r.url} rel="noopener" className="more-link">
+              View on GitHub <TraceArrow />
+            </a>
+          </div>
         </div>
       </div>
     </article>

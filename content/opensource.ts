@@ -4,8 +4,10 @@ export type Repo = {
   summary: string;
   /** One line on why it exists. */
   why: string;
-  language: "Python" | "TypeScript" | "C" | "Markdown";
+  language: "Python" | "TypeScript" | "C" | "Markdown" | "SystemVerilog";
   license?: string;
+  /** A live demo or hosted version, if there is one. */
+  site?: string;
   status: "Released" | "In progress" | "Live" | "Archive";
   facts: { label: string; value: string }[];
   topics: string[];
@@ -47,6 +49,52 @@ print(arr.max_power(dt), "W at", arr.matched_load(), "ohm")`,
     },
   },
   {
+    name: "eecalc",
+    url: "https://github.com/aysel-elsh/eecalc",
+    site: "https://eecalc.vercel.app",
+    summary: "The electronics calculations you keep Googling, as one small Python library, CLI and website.",
+    why: "Trace widths, standard resistor values, LED resistors and LDO heat checks, each tested against its published source instead of a random online calculator.",
+    language: "Python",
+    license: "MIT",
+    status: "Live",
+    featured: true,
+    facts: [
+      { label: "Version", value: "0.2.0" },
+      { label: "Python", value: "3.10+" },
+      { label: "Standards", value: "IPC-2221, IEC 60063" },
+      { label: "Dependencies", value: "None" },
+    ],
+    topics: ["electronics", "PCB design", "E-series", "CLI"],
+    snippet: {
+      caption: "Standard resistors for a divider, and a heat check on an LDO",
+      code: `$ eecalc divider 5 3.3
+R_top = 47 kΩ, R_bottom = 91 kΩ
+Vout = 3.297 V (-0.09%)
+
+$ eecalc ldo 5 3.3 500m --theta-ja 50
+Dissipation: 850 mW  (efficiency 66%)
+Junction: 67.5 °C at 25 °C ambient
+OK: 57.5 °C below the 125 °C limit`,
+    },
+  },
+  {
+    name: "pbit-rtl",
+    url: "https://github.com/aysel-elsh/pbit-rtl",
+    summary: "Synthesizable SystemVerilog p-bits and a coupled p-bit network that samples a Boltzmann distribution in hardware.",
+    why: "The RTL side of my low-power AI hardware research at the FAU AI Sandbox: what a p-bit sampler looks like as real logic.",
+    language: "SystemVerilog",
+    license: "MIT",
+    status: "In progress",
+    featured: true,
+    facts: [
+      { label: "Demo", value: "Invertible AND gate" },
+      { label: "Modules", value: "LFSR, p-bit, network" },
+      { label: "Toolchain", value: "Verilator, Yosys" },
+      { label: "CI", value: "Lint, sim, synth" },
+    ],
+    topics: ["probabilistic computing", "RTL", "FPGA", "Ising machine"],
+  },
+  {
     name: "pbit-energy-bench",
     url: "https://github.com/aysel-elsh/pbit-energy-bench",
     summary: "Does p-bit (probabilistic) sampling save energy on a Raspberry Pi? An INA219-measured benchmark against a small MLP.",
@@ -67,6 +115,29 @@ print(arr.max_power(dt), "W at", arr.matched_load(), "ohm")`,
       code: `python -m pbitbench --sensor ina219 \\
   --sizes 32 64 128 256 512 --duration 30 --out results.csv`,
     },
+  },
+  {
+    name: "eecalc-mcp",
+    url: "https://github.com/aysel-elsh/eecalc-mcp",
+    site: "https://eecalc-mcp.vercel.app",
+    summary: "An MCP server that hands an AI assistant's electronics math to eecalc, so Claude or Cursor gets the exact number instead of a guess.",
+    why: "Language models are bad at IPC-2221 exponents. A tool call fixes that.",
+    language: "Python",
+    license: "MIT",
+    status: "Live",
+    facts: [{ label: "Tools", value: "16" }],
+    topics: ["mcp", "ai tools", "electronics"],
+  },
+  {
+    name: "datasheet2json",
+    url: "https://github.com/aysel-elsh/datasheet2json",
+    summary: "Pulls the spec tables out of a component datasheet PDF as clean JSON or CSV, offline.",
+    why: "Copying absolute max ratings out of datasheets by hand is slow and easy to get wrong.",
+    language: "Python",
+    license: "MIT",
+    status: "In progress",
+    facts: [{ label: "Version", value: "0.1.0" }],
+    topics: ["datasheets", "pdf", "parsing"],
   },
   {
     name: "thermovolt-marine",
