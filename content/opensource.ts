@@ -87,7 +87,7 @@ OK: 57.5 °C below the 125 °C limit`,
     status: "In progress",
     featured: true,
     facts: [
-      { label: "Demo", value: "Invertible AND gate" },
+      { label: "Demos", value: "Invertible AND, Max-Cut" },
       { label: "Modules", value: "LFSR, p-bit, network" },
       { label: "Toolchain", value: "Verilator, Yosys" },
       { label: "CI", value: "Lint, sim, synth" },
@@ -106,14 +106,15 @@ OK: 57.5 °C below the 125 °C limit`,
     facts: [
       { label: "Hardware", value: "Raspberry Pi + INA219" },
       { label: "Models", value: "RBM (Gibbs) vs MLP" },
-      { label: "Tests", value: "8" },
+      { label: "Tests", value: "13" },
       { label: "Results", value: "Not yet claimed" },
     ],
     topics: ["probabilistic computing", "benchmark", "energy measurement", "Raspberry Pi"],
     snippet: {
-      caption: "Run the sweep on a Pi with the current sensor attached",
+      caption: "Run the sweep on a Pi, 5 repeats per size for confidence intervals",
       code: `python -m pbitbench --sensor ina219 \\
-  --sizes 32 64 128 256 512 --duration 30 --out results.csv`,
+  --sizes 32 64 128 256 512 --duration 30 --repeats 5 \\
+  --out results.csv --summary summary.csv`,
     },
   },
   {
